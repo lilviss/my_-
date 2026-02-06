@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sahana - My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {box-sizing:border-box;}
+body {
+    margin:0;padding:10px;height:100vh;
+    background:linear-gradient(-45deg,#ff9a9e,#fecfef,#fecfef,#ff9a9e);
+    background-size:400% 400%;
+    animation:gradientShift 15s ease infinite;
+    font-family:'Georgia',serif;
+    display:flex;justify-content:center;align-items:center;text-align:center;
+    position:relative;overflow:hidden;
+}
+.floating-hearts {
+    position:absolute;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:0;
+}
+.heart {
+    position:absolute;font-size:1em;
+    animation:float 8s linear infinite;
+    opacity:0.6;
+}
+@keyframes gradientShift {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+@keyframes float {
+    0%{transform:translateY(100vh) rotate(0deg);opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{transform:translateY(-100px) rotate(360deg);opacity:0;}
+}
+.container {
+    background:linear-gradient(135deg,rgba(255,255,255,0.3),rgba(255,182,193,0.4));
+    backdrop-filter:blur(10px);
+    padding:25px;border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    max-width:95vw;width:100%;
+    border:1px solid rgba(255,255,255,0.3);
+    position:relative;
+    color: white !important;
+    z-index:10;
+    margin:10px;
+}
+.container * {color: white !important;}
+h1 {
+    font-size:clamp(1.8em, 8vw, 2.8em);
+    background:linear-gradient(45deg,#d63384,#ff69b4); 
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin:0 0 20px 0;text-shadow:0 0 20px rgba(255,105,180,0.5);
+    animation:heartBeat 2s ease-in-out infinite;
+}
+@keyframes heartBeat {
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+}
+p {
+    font-size:clamp(1em, 5vw, 1.3em);
+    line-height:1.5;margin:20px 0;
+    text-shadow:0 2px 10px rgba(0,0,0,0.3);
+    font-style:italic;
+}
+button {
+    font-size:clamp(1.1em, 6vw, 1.5em);
+    padding:15px 30px;border:none;border-radius:50px;
+    cursor:pointer;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    margin:10px;display:block;width:100%;max-width:280px;
+    font-weight:bold;position:relative;overflow:hidden;
+    color: white !important;
+    touch-action:manipulation;
+}
+.continue, #yes {
+    background:linear-gradient(45deg,#ff6b9d,#ff8e8e,#ff6b9d);
+}
+.continue:hover, #yes:hover, .continue:active, #yes:active {
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 12px 30px rgba(255,107,157,0.4);
+}
+#no {
+    background:linear-gradient(45deg,#ddd,#f0f0f0);
+    color:#666 !important;
+}
+#no:hover, #no:active {
+    transform:translateX(15px) scale(1.08);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+.hidden {display:none;}
+.success {
+    font-size:clamp(1.1em, 6vw, 1.4em);
+    background:linear-gradient(45deg,#8b1a4b,#c41e6a);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:pulse 1s infinite;
+}
+@keyframes pulse {0%,100%{transform:scale(1);}50%{transform:scale(1.02);}}
+@media (max-width:480px) {
+    body {padding:5px;}
+    .container {padding:20px;margin:5px;}
+    button {padding:12px 25px;}
+}
+</style>
+</head>
+<body>
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<div id="page1" class="container">
+<h1>👋 Hello there honey</h1>
+<p>It looks like it is that time of the year... 💕</p>
+<button class="continue" onclick="nextPage(2)">Press here to continue →</button>
+</div>
+
+<div id="page2" class="container hidden">
+<p>Looks like we had tons of fun for the last one year!<br>So... might I suggest an idea? 😏😏</p>
+<button class="continue" onclick="nextPage(3)">Continue →</button>
+</div>
+
+<div id="page3" class="container hidden">
+<h1>Will you be my Valentine, Sahana? 💖</h1>
+<div>
+<button id="yes" onclick="yesClick()">Yes 🥰</button>
+<button id="no" onmouseenter="noHover()" onmouseleave="noReset()" ontouchstart="noHover()">No 😢</button>
+</div>
+<div id="success" class="success hidden">
+<h2>Ah ha! Well good luck spending Valentine's Day this far away with me!<br>But I'll treat ya like a queen at least... digitally for now! 👑💕</h2>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+function createFloatingHearts() {
+    const container = document.getElementById('heartsContainer');
+    const hearts = ['💖','💕','💗','💝','💘'];
+    for(let i = 0; i < 80; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 8 + 's';
+        heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+        container.appendChild(heart);
+    }
+}
+
+function nextPage(pageNum) {
+    for(let i=1; i<=3; i++) {
+        document.getElementById('page'+i).classList.add('hidden');
+    }
+    document.getElementById('page'+pageNum).classList.remove('hidden');
+}
+
+let noMessages = ['Well u r stuck with me!', 'Nah fuck that!', 'This ain\'t an option honey!'];
+let messageIndex = 0;
+
+function noHover() {
+    messageIndex = (messageIndex + 1) % noMessages.length;
+    document.getElementById('no').textContent = noMessages[messageIndex];
+    document.getElementById('no').style.transform = 'translateX(' + (Math.random()-0.5)*60 + 'px)';
+}
+
+function noReset() {
+    document.getElementById('no').textContent = 'No 😢';
+    document.getElementById('no').style.transform = 'translateX(0)';
+}
+
+function yesClick() {
+    confetti({particleCount:200,spread:100,origin:{y:0.6}});
+    setTimeout(() => confetti({particleCount:100,angle:60,spread:55,origin:{x:0}}), 250);
+    setTimeout(() => confetti({particleCount:100,angle:120,spread:55,origin:{x:1}}), 500);
+    
+    document.getElementById('page3').innerHTML = '<div class="success"><h2>Ah ha! Well good luck spending Valentine\'s Day this far away with me!<br>But I\'ll treat ya like a queen at least... digitally for now! 👑💕</h2></div>';
+}
+
+createFloatingHearts();
+</script>
+</body>
+</html>
